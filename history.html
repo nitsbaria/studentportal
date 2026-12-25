@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>કસોટી પરિણામ પત્રક - Nitesh Baria Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #06b6d4 100%);
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f1f5f9;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --heading-color: #1e3a8a;
+            --border-color: #cbd5e1;
+            --table-border: #94a3b8;
+            --table-header: #1e3a8a;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --gradient-emerald: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --gradient-rose: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+        }
+        body.dark-mode {
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #38bdf8 100%);
+            --bg-color: #030712;
+            --container-bg: #0b1329;
+            --card-bg: #111c44;
+            --inner-box: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #93c5fd;
+            --border-color: #334155;
+            --table-border: #475569;
+            --table-header: #0f172a;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .portal-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            background: var(--container-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border-color);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        @media (max-width: 768px) {
+            body { padding: 4px; }
+            .portal-wrapper { padding: 10px; border-radius: 12px; gap: 12px; }
+        }
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .portal-brand { display: flex; align-items: center; gap: 10px; }
+        .portal-logo-icon {
+            width: 42px; height: 42px;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 18px;
+            flex-shrink: 0;
+        }
+        .brand-text h1 {
+            font-size: 19px; font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-text p { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+        .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .badge-role {
+            padding: 4px 10px; border-radius: 30px; font-size: 11px; font-weight: 700;
+            background: rgba(37, 99, 235, 0.1); color: #2563eb; border: 1.5px solid #60a5fa;
+        }
+        body.dark-mode .badge-role { background: #1e3a8a; color: #93c5fd; border-color: #3b82f6; }
+        .theme-toggle-btn {
+            background: var(--inner-box); color: var(--text-color);
+            border: 1.5px solid var(--border-color); padding: 5px 12px;
+            font-size: 11.5px; font-weight: 700; border-radius: 20px; cursor: pointer;
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        .portal-nav-bar {
+            display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1.5px dashed var(--border-color);
+        }
+        .nav-link-btn {
+            padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
+            color: var(--text-muted); background: var(--inner-box); border: 1.5px solid var(--border-color);
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+        }
+        .nav-link-btn:hover { color: #2563eb; border-color: #2563eb; }
+        .nav-link-btn.active {
+            background: var(--primary-gradient); color: #ffffff; border-color: transparent;
+        }
+
+        .filter-ribbon {
+            background: var(--card-bg); border: 2px solid var(--border-color);
+            border-radius: 12px; padding: 10px 14px;
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+        }
+        .select-styled {
+            padding: 6px 10px; border-radius: 6px; border: 1.5px solid var(--border-color);
+            background: var(--inner-box); color: var(--text-color); font-size: 12.5px; font-weight: 600;
+        }
+
+        .history-card {
+            background: var(--card-bg); border: 2px solid var(--border-color);
+            border-radius: 14px; padding: 14px;
+        }
+        .table-wrap { overflow-x: auto; border-radius: 10px; border: 1.5px solid var(--table-border); margin-top: 10px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; font-size: 12.5px; }
+        th, td { padding: 8px 10px; border-right: 1.5px solid var(--border-color); border-bottom: 1.5px solid var(--border-color); vertical-align: middle; }
+        th:last-child, td:last-child { border-right: none; }
+        tr:last-child td { border-bottom: none; }
+        th { background: var(--table-header); color: #ffffff; font-weight: 700; white-space: nowrap; text-align: center; }
+        tbody tr:nth-child(even) { background-color: rgba(148, 163, 184, 0.08); }
+        
+        .student-stacked-name { font-weight: 800; line-height: 1.2; text-align: center; }
+        .student-stacked-name span { font-weight: 600; color: var(--text-muted); font-size: 11px; display: block; margin-top: 2px; }
+        .time-badge { font-family: monospace; font-size: 12px; font-weight: 700; color: var(--heading-color); text-align: center; display: block; }
+        .date-badge { font-family: monospace; font-size: 12px; font-weight: 700; text-align: center; display: block; }
+        
+        .btn-action-sm {
+            padding: 5px 8px; font-size: 11px; font-weight: 600; border-radius: 6px;
+            border: none; cursor: pointer; color: white; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.78); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 8px;
+            backdrop-filter: blur(3px);
+        }
+        .modal-box {
+            background: var(--card-bg); border-radius: 14px; width: 100%; max-width: 980px; 
+            height: 92vh; max-height: 92vh;
+            display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .modal-header { 
+            padding: 10px 16px; border-bottom: 2px solid var(--border-color); 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; background: var(--card-bg); z-index: 20;
+        }
+        .modal-close-icon-btn {
+            background: #ef4444; color: white; border: none; font-size: 13.5px; font-weight: 800;
+            padding: 5px 12px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+        }
+
+        .modal-filter-row {
+            padding: 8px 16px; background: var(--inner-box); border-bottom: 1px solid var(--border-color);
+            display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        }
+        .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
+        .modal-footer { 
+            padding: 10px 16px; border-top: 2px solid var(--border-color); 
+            display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; 
+            position: sticky; bottom: 0; background: var(--card-bg); z-index: 20;
+        }
+        
+        #pdfPrintArea {
+            background: #ffffff !important; color: #0f172a !important; padding: 14px; font-family: 'Noto Sans Gujarati', sans-serif;
+        }
+        .pdf-page-container {
+            border: 2px solid #1e3a8a; border-radius: 6px; padding: 14px; background: #ffffff;
+        }
+        .pdf-header-banner {
+            border-bottom: 2px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 10px; text-align: center;
+        }
+        .pdf-developer-badge { font-size: 10.5px; font-weight: 800; color: #2563eb; letter-spacing: 1px; text-transform: uppercase; }
+        .pdf-main-title { font-size: 17px; font-weight: 900; color: #1e3a8a; margin: 2px 0; }
+        .pdf-info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 12px;
+            border-radius: 6px; font-size: 12px; margin-bottom: 12px;
+        }
+        .pdf-q-item {
+            border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #ffffff;
+        }
+        .pdf-q-item.is-wrong-answer { border: 2px solid #ef4444 !important; background: #fff5f5 !important; }
+        .pdf-q-title { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px; line-height: 1.4; }
+        .pdf-options-list { margin: 4px 0 6px 10px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+        .pdf-ans-box {
+            background: #ecfdf5; border-left: 4px solid #10b981; padding: 6px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 800; color: #065f46; margin: 4px 0;
+        }
+        .pdf-wrong-user-ans {
+            background: #fee2e2; border-left: 4px solid #ef4444; padding: 6px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 800; color: #991b1b; margin: 4px 0;
+        }
+        .pdf-exp-box {
+            background: #eff6ff; border-left: 4px solid #3b82f6; padding: 6px 10px; border-radius: 4px; font-size: 12px; color: #1e40af; font-weight: 600; margin-top: 6px;
+        }
+        .portal-footer { text-align: center; padding: 12px 0 4px 0; font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="portal-wrapper">
+    <header class="top-navbar">
+        <div class="portal-brand">
+            <div class="portal-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="brand-text">
+                <h1>કસોટી પરિણામ પત્રક</h1>
+                <p>Nitesh Baria - Web Developer</p>
+            </div>
+        </div>
+        <div class="nav-controls">
+            <button id="themeToggleBtn" class="theme-toggle-btn" onclick="switchTheme()">
+                <i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeText">ડાર્ક મોડ</span>
+            </button>
+            <span id="roleBadge" class="badge-role"><i class="fa-solid fa-user-graduate"></i> લોડ થઈ રહ્યું છે...</span>
+        </div>
+    </header>
+
+    <!-- નેવિગેશન બાર -->
+    <nav class="portal-nav-bar">
+        <a href="index.html" class="nav-link-btn"><i class="fa-solid fa-chart-line"></i> ડેશબોર્ડ</a>
+        <a href="tests.html" class="nav-link-btn"><i class="fa-solid fa-folder-tree"></i> કસોટી કેન્દ્ર</a>
+        <a href="library.html" class="nav-link-btn"><i class="fa-solid fa-book-bookmark"></i> પુસ્તકાલય</a>
+        <a href="history.html" class="nav-link-btn active"><i class="fa-solid fa-table-list"></i> પરિણામ પત્રક</a>
+    </nav>
+
+    <!-- ફિલ્ટર રિબન -->
+    <section class="filter-ribbon">
+        <div class="filter-group" id="studentSelectWrapper" style="display: none;">
+            <span style="font-size: 12px; font-weight: 700; color: #a855f7;"><i class="fa-solid fa-users"></i> વિદ્યાર્થી:</span>
+            <select id="studentDropdown" class="select-styled" onchange="onStudentSelectChange()"></select>
+        </div>
+        <div class="filter-group">
+            <span style="font-size: 12px; font-weight: 700; color: #2563eb;"><i class="fa-solid fa-book-open"></i> વિષય ફિલ્ટર:</span>
+            <select id="subjectDropdown" class="select-styled" onchange="onSubjectFilterChange()">
+                <option value="ALL">📋 તમામ કસોટીઓ</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- પરિણામ પત્રક ટેબલ -->
+    <section class="history-card">
+        <h3 style="font-size:15.5px; font-weight:700; color:var(--heading-color); margin-bottom:8px;">
+            <i class="fa-solid fa-table-list" style="color:#2563eb;"></i> આપેલી કસોટીઓનું વિગતવાર પરિણામ
+        </h3>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 85px;">તારીખ</th>
+                        <th style="width: 100px;">વિદ્યાર્થી</th>
+                        <th>વિષય / કસોટી</th>
+                        <th style="width: 75px;">ગુણ</th>
+                        <th style="width: 75px;">ટકા</th>
+                        <th style="width: 80px;">લીધેલ સમય</th>
+                        <th style="width: 90px;">ઍક્શન</th>
+                    </tr>
+                </thead>
+                <tbody id="testTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="portal-footer">
+        Design & Development: <strong>Nitesh Baria Web Developer</strong> | All Rights Reserved
+    </footer>
+</div>
+
+<!-- ઉત્તરવહી & PDF મોડલ -->
+<div id="reviewModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalHeading" style="font-size: 15px; font-weight: 800; color: var(--heading-color);">વિગતવાર પ્રશ્નપત્ર & ઉત્તરવહી</h3>
+            <button class="modal-close-icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i> બંધ કરો</button>
+        </div>
+        <div class="modal-filter-row">
+            <div style="font-size: 12.5px; font-weight: 700; color: var(--heading-color);">
+                <i class="fa-solid fa-filter"></i> રિપોર્ટ વ્યુ ફિલ્ટર:
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap: wrap;">
+                <button class="btn-action-sm" id="btnFilterAll" onclick="filterModalQuestions('all')" style="background:#2563eb;">
+                    📋 તમામ પ્રશ્નો
+                </button>
+                <button class="btn-action-sm" id="btnFilterWrong" onclick="filterModalQuestions('wrong')" style="background:#ef4444;">
+                    ❌ માત્ર ખોટા પ્રશ્નો (ભૂલ બુકલેટ)
+                </button>
+                <button class="btn-action-sm" id="btnFilterBlank" onclick="filterModalQuestions('blank')" style="background:#059669;">
+                    📝 જવાબ વગરનું પ્રશ્નપત્ર
+                </button>
+            </div>
+        </div>
+        <div class="modal-body" id="modalScrollBody">
+            <div id="pdfPrintArea">
+                <div class="pdf-page-container">
+                    <div class="pdf-header-banner">
+                        <div class="pdf-developer-badge">Nitesh Baria Web Developer - Official Evaluation</div>
+                        <h2 class="pdf-main-title" id="pdfDocSubject">કસોટી પ્રશ્નપત્ર & ઉત્તરવહી</h2>
+                    </div>
+                    <div class="pdf-info-grid" id="pdfDocMeta"></div>
+                    <div id="pdfDocQuestions"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-action-sm" onclick="exportPDF('all')" style="background:var(--gradient-emerald); padding: 7px 14px;">
+                <i class="fa-solid fa-file-pdf"></i> 📥 સંપૂર્ણ ઉત્તરવહી PDF
+            </button>
+            <button class="btn-action-sm" onclick="exportPDF('wrong')" style="background:var(--gradient-rose); padding: 7px 14px;">
+                <i class="fa-solid fa-triangle-exclamation"></i> ❌ માત્ર ખોટા પ્રશ્નો PDF
+            </button>
+            <button class="btn-action-sm" onclick="closeModal()" style="background:#64748b; padding: 7px 14px;">વિન્ડો બંધ કરો</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6v0xhk3OB8VEkheZnvi6K1U1FjmA9UzH5XhyYtIyy-8j6xwFczBdTUmMGTCD8O914fA/exec";
+
+var userEmail = "";
+var allRawRecords = [];
+var filteredRecords = [];
+var isAdminUser = false;
+var selectedStudentEmail = "";
+var currentBaseFilename = "Test_Paper";
+var currentModalQuestions = [];
+
+function checkSession() {
+    var savedEmail = localStorage.getItem("portal_user_email");
+    var savedRole = localStorage.getItem("portal_user_role");
+    var savedName = localStorage.getItem("portal_user_name");
+
+    if (!savedEmail) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    userEmail = savedEmail.toLowerCase().trim();
+    isAdminUser = (savedRole === "Admin");
+    document.getElementById("roleBadge").innerHTML = (isAdminUser ? "👑 " : "🎓 ") + (savedName || userEmail);
+
+    if (isAdminUser) {
+        document.getElementById("studentSelectWrapper").style.display = "flex";
+    } else {
+        selectedStudentEmail = userEmail;
+    }
+
+    loadHistoryFromCache();
+    fetchHistoryData();
+}
+
+function switchTheme() {
+    var isDark = document.body.classList.toggle("dark-mode");
+    document.getElementById("themeIcon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    document.getElementById("themeText").innerText = isDark ? "લાઈટ મોડ" : "ડાર્ક મોડ";
+    localStorage.setItem("portal_theme", isDark ? "dark" : "light");
+}
+
+function formatShortDateOnly(dtStr) {
+    if (!dtStr) return "-";
+    var s = String(dtStr).trim();
+    if (s.indexOf(' ') !== -1) s = s.split(' ')[0];
+    var parts = s.split(/[-/]/);
+    if (parts.length === 3) {
+        var day = parseInt(parts[0], 10);
+        var month = parseInt(parts[1], 10);
+        var year = parts[2];
+        if (year.length === 4) year = year.slice(-2);
+        return day + "/" + month + "/" + year;
+    }
+    return s;
+}
+
+function formatDurationTime(timeStr) {
+    if (!timeStr) return "-";
+    var s = String(timeStr).trim();
+    if (s.indexOf(':') !== -1) return s;
+    var hr = 0, min = 0, sec = 0;
+    var hrMatch = s.match(/(\d+)\s*(કલાક|hr|hour)/i);
+    var minMatch = s.match(/(\d+)\s*(મિનિટ|min)/i);
+    var secMatch = s.match(/(\d+)\s*(સેકન્ડ|sec)/i);
+    if (hrMatch) hr = parseInt(hrMatch[1], 10);
+    if (minMatch) min = parseInt(minMatch[1], 10);
+    if (secMatch) sec = parseInt(secMatch[1], 10);
+    if (hrMatch || minMatch || secMatch) {
+        var pMin = String(min).padStart(2, '0');
+        var pSec = String(sec).padStart(2, '0');
+        if (hr > 0) return String(hr).padStart(2, '0') + ":" + pMin + ":" + pSec;
+        return pMin + ":" + pSec;
+    }
+    return s;
+}
+
+function formatStackedName(fullName) {
+    if (!fullName) return "-";
+    var parts = fullName.trim().split(/\s+/);
+    if (parts.length === 1) return '<div class="student-stacked-name">' + parts[0] + '</div>';
+    var firstName = parts[0];
+    var lastName = parts.slice(1).join(' ');
+    return '<div class="student-stacked-name">' + firstName + '<span>' + lastName + '</span></div>';
+}
+
+function parsePercentValue(val) {
+    if (!val && val !== 0) return 0;
+    var s = String(val).replace('%', '').trim();
+    var num = parseFloat(s);
+    if (isNaN(num)) return 0;
+    if (num > 0 && num <= 1 && String(val).indexOf('%') === -1) num = num * 100;
+    return Math.round(num * 100) / 100;
+}
+
+function formatPercentDisplay(val) {
+    if (!val && val !== 0) return "-";
+    return parsePercentValue(val) + "%";
+}
+
+function loadHistoryFromCache() {
+    var cached = localStorage.getItem("portal_cached_history");
+    if (cached) {
+        try {
+            allRawRecords = JSON.parse(cached);
+            if (isAdminUser) populateStudentDropdown();
+            populateSubjectDropdown();
+            filterAndRefreshData();
+        } catch(e) {}
+    }
+}
+
+function fetchHistoryData() {
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "getStudentHistory", email: userEmail })
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+        if (data.error) return;
+        allRawRecords = data.history || [];
+        localStorage.setItem("portal_cached_history", JSON.stringify(allRawRecords));
+
+        if (isAdminUser) populateStudentDropdown();
+        populateSubjectDropdown();
+        filterAndRefreshData();
+    })
+    .catch(function(err) {
+        console.warn("Background fetch failed", err);
+    });
+}
+
+function populateStudentDropdown() {
+    var sMap = {};
+    allRawRecords.forEach(function(r) { if (r.email) sMap[r.email.toLowerCase()] = r.name || r.email; });
+    var sSelect = document.getElementById("studentDropdown");
+    sSelect.innerHTML = '<option value="ALL">👥 તમામ વિદ્યાર્થીઓ</option>';
+    Object.keys(sMap).forEach(function(m) {
+        sSelect.innerHTML += '<option value="' + m + '">👤 ' + sMap[m] + '</option>';
+    });
+    if (!selectedStudentEmail) selectedStudentEmail = "ALL";
+}
+
+function populateSubjectDropdown() {
+    var sSet = new Set();
+    allRawRecords.forEach(function(r) { if (r.subject) sSet.add(r.subject.trim()); });
+    var subSelect = document.getElementById("subjectDropdown");
+    var currentSub = subSelect.value;
+    subSelect.innerHTML = '<option value="ALL">📋 તમામ કસોટીઓ</option>';
+    sSet.forEach(function(s) { subSelect.innerHTML += '<option value="' + s + '">' + s + '</option>'; });
+    if (currentSub) subSelect.value = currentSub;
+}
+
+function onStudentSelectChange() {
+    selectedStudentEmail = document.getElementById("studentDropdown").value;
+    filterAndRefreshData();
+}
+
+function onSubjectFilterChange() { 
+    filterAndRefreshData(); 
+}
+
+function filterAndRefreshData() {
+    var targetSub = document.getElementById("subjectDropdown").value;
+    filteredRecords = allRawRecords.filter(function(r) {
+        if (selectedStudentEmail !== "ALL" && (r.email || "").toLowerCase().trim() !== selectedStudentEmail) return false;
+        if (targetSub !== "ALL" && r.subject !== targetSub) return false;
+        return true;
+    });
+    renderHistoryTable();
+}
+
+function renderHistoryTable() {
+    var tbody = document.getElementById("testTableBody");
+    tbody.innerHTML = "";
+    if (filteredRecords.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:25px; color:var(--text-muted);">કોઈ રેકોર્ડ મળ્યો નથી.</td></tr>';
+        return;
+    }
+    
+    filteredRecords.forEach(function(item, idx) {
+        var tr = document.createElement("tr");
+        tr.innerHTML = '<td><span class="date-badge">' + formatShortDateOnly(item.dateTime) + '</span></td>' +
+            '<td>' + formatStackedName(item.name) + '</td>' +
+            '<td><strong style="color:#2563eb;">' + (item.subject || "-") + '</strong></td>' +
+            '<td style="text-align:center;"><span style="background:rgba(37, 99, 235, 0.1); color:#2563eb; padding:2px 6px; border-radius:6px; font-weight:700;">' + (item.score || "-") + '</span></td>' +
+            '<td style="text-align:center;"><strong style="color:#10b981; font-size:13px;">' + formatPercentDisplay(item.percentage) + '</strong></td>' +
+            '<td><span class="time-badge">' + formatDurationTime(item.timeTaken) + '</span></td>' +
+            '<td style="text-align:center;"><button class="btn-action-sm" onclick="openTestModal(' + idx + ')" style="background:var(--primary-gradient);"><i class="fa-solid fa-file-lines"></i> પરિણામ PDF</button></td>';
+        tbody.appendChild(tr);
+    });
+}
+
+// 🎯 કસોટી પરિણામ અને વિગતવાર ઉત્તરવહી મોડલ ઓપન કરવું
+function openTestModal(idx) {
+    var item = filteredRecords[idx];
+    currentBaseFilename = (item.name || 'Student') + "_" + (item.subject || 'Test');
+    document.getElementById("modalHeading").innerText = (item.subject || 'કસોટી') + " - ઉત્તરવહી";
+    document.getElementById("pdfDocSubject").innerText = (item.subject || 'કસોટી મૂલ્યાંકન પત્રક');
+    
+    document.getElementById("pdfDocMeta").innerHTML = '<div><strong>વિદ્યાર્થી:</strong> ' + (item.name || '-') + '</div>' +
+        '<div><strong>તારીખ:</strong> ' + formatShortDateOnly(item.dateTime) + '</div>' +
+        '<div><strong>મેળવેલ ગુણ:</strong> <span style="color:#10b981; font-weight:bold;">' + (item.score || '-') + ' (' + formatPercentDisplay(item.percentage) + ')</span></div>' +
+        '<div><strong>લીધેલ સમય:</strong> ' + formatDurationTime(item.timeTaken) + '</div>';
+    
+    var qContainer = document.getElementById("pdfDocQuestions");
+    qContainer.innerHTML = '<div style="text-align:center; padding:35px; color:#2563eb;">' +
+        '<i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>' +
+        '<strong>ઉત્તરવહી તૈયાર થઈ રહી છે...</strong>' +
+        '</div>';
+    
+    document.getElementById("reviewModal").style.display = "flex";
+
+    // ૧. ગૂગલ શીટમાં રહેલા JSON પ્રશ્નો તપાસવા
+    var rawJson = item.questionsJson || item.testQuestionsData || "";
+    currentModalQuestions = [];
+    if (rawJson && rawJson.length > 5) {
+        try {
+            currentModalQuestions = (typeof rawJson === "string") ? JSON.parse(rawJson) : rawJson;
+        } catch(e) {
+            currentModalQuestions = [];
+        }
+    }
+
+    if (currentModalQuestions && currentModalQuestions.length > 0) {
+        filterModalQuestions('all');
+        return;
+    }
+
+    // ૨. સીધો reviewHtml તપાસવો (જો તેમાં પ્યોર HTML હોય)
+    var rHtml = item.reviewHtml || item.reviewLink || item.reviewStorage || item.reviewStorageDriveId || "";
+    if (rHtml && String(rHtml).trim().length > 50 && rHtml.indexOf("DRIVE_ID:") === -1 && rHtml.indexOf("drive.google.com") === -1) {
+        currentModalQuestions = [];
+        parseAndRenderReviewHtml(rHtml);
+        filterModalQuestions('all');
+        return;
+    }
+
+    // ⚡ ૩. જો DRIVE_ID અથવા Google Drive લિંક હોય તો Apps Script પાસેથી માત્ર તે ૧ ફાઈલ મંગાવો
+    if (rHtml && (rHtml.indexOf("DRIVE_ID:") !== -1 || rHtml.indexOf("drive.google.com") !== -1)) {
+        var cleanId = rHtml.replace("DRIVE_ID:", "").trim();
+        var match = cleanId.match(/[-\w]{25,}/);
+        if (match) cleanId = match[0];
+
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "getSingleReviewHtml", fileId: cleanId })
+        })
+        .then(function(res) { return res.json(); })
+        .then(function(data) {
+            if (data && data.html) {
+                currentModalQuestions = [];
+                parseAndRenderReviewHtml(data.html);
+                filterModalQuestions('all');
+            } else {
+                fetchFallbackFromGitHub(item, qContainer);
+            }
+        })
+        .catch(function() {
+            fetchFallbackFromGitHub(item, qContainer);
+        });
+        return;
+    }
+
+    // ૪. બેકઅપ: જો ડ્રાઇવ ડેટા ન હોય તો GitHub પરથી પ્રશ્નપત્ર ફેચ કરવું
+    fetchFallbackFromGitHub(item, qContainer);
+}
+
+// GitHub પરથી પ્રશ્નપત્ર લાવવાનું બેકઅપ ફંક્શન
+function fetchFallbackFromGitHub(item, qContainer) {
+    var testUrls = buildGitHubUrlsForSubject(item);
+
+    if (testUrls.length === 0) {
+        showFallbackMessage(qContainer, item);
+        return;
+    }
+
+    function tryFetchUrls(index) {
+        if (index >= testUrls.length) {
+            showFallbackMessage(qContainer, item);
+            return;
+        }
+
+        fetch(testUrls[index])
+            .then(function(res) {
+                if (!res.ok) throw new Error("HTTP error " + res.status);
+                return res.text();
+            })
+            .then(function(htmlText) {
+                var found = extractQuestionsArrayFromText(htmlText);
+                if (found && found.length > 0) {
+                    currentModalQuestions = found.map(function(q) {
+                        var ansIdx = (q.answer !== undefined ? q.answer : (q.ans !== undefined ? q.ans : 0));
+                        return {
+                            q: q.question || q.q || "",
+                            opts: q.options || q.opts || [],
+                            correctAns: ansIdx,
+                            userAns: undefined, // સાચો જવાબ સીધો યુઝરનો ન ગણવો
+                            exp: q.explanation || q.exp || ""
+                        };
+                    });
+                    filterModalQuestions('all');
+                } else {
+                    tryFetchUrls(index + 1);
+                }
+            })
+            .catch(function() {
+                tryFetchUrls(index + 1);
+            });
+    }
+
+    tryFetchUrls(0);
+}
+
+// 🌐 વિષય અનુસાર સાચા GitHub URLs જનરેટ કરવા
+function buildGitHubUrlsForSubject(item) {
+    var sub = String(item.subject || "").toLowerCase();
+    var repo = item.repoName || "";
+    var file = item.testFileName || "";
+    var urls = [];
+
+    if (sub.indexOf("es-112") !== -1 || sub.indexOf("ગણિત") !== -1 || sub.indexOf("math") !== -1) {
+        urls.push("https://raw.githubusercontent.com/nitsbaria/maths/main/index.html");
+        urls.push("https://nitsbaria.github.io/maths/index.html");
+    } else if (sub.indexOf("1 (અ)") !== -1 || sub.indexOf("1(અ)") !== -1 || sub.indexOf("કોર્ષ-૧(અ)") !== -1) {
+        var f1a = (sub.indexOf("100") !== -1) ? "1anew100question.html" : "1a.html";
+        urls.push("https://raw.githubusercontent.com/nitsbaria/fy/main/" + f1a);
+        urls.push("https://nitsbaria.github.io/fy/" + f1a);
+    } else if (sub.indexOf("1 (બ)") !== -1 || sub.indexOf("1(બ)") !== -1 || sub.indexOf("કોર્ષ-૧(બ)") !== -1) {
+        var f1b = (sub.indexOf("નવું") !== -1 || sub.indexOf("new") !== -1) ? "1bnew.html" : "1b.html";
+        urls.push("https://raw.githubusercontent.com/nitsbaria/fy/main/" + f1b);
+        urls.push("https://nitsbaria.github.io/fy/" + f1b);
+    } else if (sub.indexOf("પર્યાવરણ") !== -1 || sub.indexOf("evs") !== -1) {
+        var fevs = (sub.indexOf("155") !== -1 || sub.indexOf("100") !== -1) ? "5bevspart1q100.html" : "5bevs.html";
+        urls.push("https://raw.githubusercontent.com/nitsbaria/fy/main/" + fevs);
+        urls.push("https://nitsbaria.github.io/fy/" + fevs);
+    } else if (sub.indexOf("nep") !== -1 || sub.indexOf("નીતિ") !== -1) {
+        urls.push("https://raw.githubusercontent.com/nitsbaria/sy/main/nep.html");
+        urls.push("https://nitsbaria.github.io/sy/nep.html");
+    }
+
+    if (repo && file) {
+        var cleanFile = file.endsWith(".html") ? file : file + ".html";
+        urls.push("https://raw.githubusercontent.com/nitsbaria/" + repo + "/main/" + cleanFile);
+        urls.push("https://nitsbaria.github.io/" + repo + "/" + cleanFile);
+    }
+
+    return urls;
+}
+
+function extractQuestionsArrayFromText(text) {
+    if (!text) return null;
+
+    var scriptMatches = text.match(/<script[\s\S]*?>([\s\S]*?)<\/script>/gi);
+    var fullCode = "";
+    if (scriptMatches) {
+        scriptMatches.forEach(function(s) {
+            fullCode += s.replace(/<\/?script[\s\S]*?>/gi, "") + "\n";
+        });
+    } else {
+        fullCode = text;
+    }
+
+    var varKeys = ["questions", "quizData", "myQuestions", "quizQuestions", "testData", "data"];
+    for (var k = 0; k < varKeys.length; k++) {
+        var reg = new RegExp("(?:var|let|const)?\s*" + varKeys[k] + "\s*=\s*(\[[\s\S]*?\]);", "i");
+        var match = fullCode.match(reg);
+        if (match && match[1]) {
+            try {
+                var parsed = new Function("return " + match[1])();
+                if (Array.isArray(parsed) && parsed.length > 0 && (parsed[0].q || parsed[0].question)) {
+                    return parsed;
+                }
+            } catch(e) {}
+        }
+    }
+
+    var startIdx = fullCode.indexOf("[");
+    while (startIdx !== -1) {
+        var bCount = 0;
+        var inStr = false;
+        var qChar = '';
+        for (var i = startIdx; i < fullCode.length; i++) {
+            var c = fullCode[i];
+            if (inStr) {
+                if (c === '\\') i++;
+                else if (c === qChar) inStr = false;
+            } else {
+                if (c === "'" || c === '"' || c === '`') { inStr = true; qChar = c; }
+                else if (c === '[') bCount++;
+                else if (c === ']') {
+                    bCount--;
+                    if (bCount === 0) {
+                        var chunk = fullCode.substring(startIdx, i + 1);
+                        if (chunk.indexOf("options") !== -1 || chunk.indexOf("opts") !== -1) {
+                            try {
+                                var p = new Function("return " + chunk)();
+                                if (Array.isArray(p) && p.length > 0) return p;
+                            } catch(err) {}
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        startIdx = fullCode.indexOf("[", startIdx + 1);
+    }
+
+    return null;
+}
+
+// 🎯 ટેબ ફિલ્ટર્સ (તમામ / ખોટા / ખાલી પ્રશ્નપત્ર)
+function filterModalQuestions(type) {
+    var qContainer = document.getElementById("pdfDocQuestions");
+    var btnAll = document.getElementById("btnFilterAll");
+    var btnWrong = document.getElementById("btnFilterWrong");
+    var btnBlank = document.getElementById("btnFilterBlank");
+
+    // ૧. જો JSON ફોર્મેટમાં પ્રશ્નો હોય
+    if (currentModalQuestions && currentModalQuestions.length > 0) {
+        var html = "";
+        var wrongCount = 0;
+        var optLetters = ["A", "B", "C", "D"];
+
+        currentModalQuestions.forEach(function(q, idx) {
+            var isWrong = (q.userAns !== q.correctAns);
+            if (isWrong) wrongCount++;
+
+            if (type === "wrong" && !isWrong) return;
+
+            var userAnsText = (q.userAns !== undefined && q.opts && q.opts[q.userAns]) 
+                ? "(" + optLetters[q.userAns] + ") " + q.opts[q.userAns] 
+                : "જવાબ આપેલ નથી";
+                
+            var correctAnsText = (q.correctAns !== undefined && q.opts && q.opts[q.correctAns]) 
+                ? "(" + optLetters[q.correctAns] + ") " + q.opts[q.correctAns] 
+                : "-";
+
+            html += '<div class="pdf-q-item ' + (isWrong && type !== 'blank' ? 'is-wrong-answer' : '') + '" style="margin-bottom:12px; padding:12px; border-radius:8px; border: 1.5px solid ' + (isWrong && type !== 'blank' ? '#ef4444' : '#cbd5e1') + '; background:' + (isWrong && type !== 'blank' ? '#fff5f5' : '#ffffff') + ';">';
+            html += '<div class="pdf-q-title"><strong>પ્રશ્ન ' + (idx + 1) + ':</strong> ' + (q.q || q.question || '') + '</div>';
+            
+            // વિકલ્પો હંમેશા દર્શાવો (ખાલી પેપરમાં પણ)
+            if (q.opts && q.opts.length > 0) {
+                html += '<div class="pdf-options-list" style="margin: 6px 0 8px 12px;">' + q.opts.map(function(opt, oIdx) {
+                    return '<div><strong>(' + optLetters[oIdx] + ')</strong> ' + opt + '</div>';
+                }).join('') + '</div>';
+            }
+
+            // માત્ર જવાબો અને સમજૂતી જ ખાલી પેપરમાં બંધ થશે
+            if (type !== "blank") {
+                if (isWrong) {
+                    html += '<div class="pdf-wrong-user-ans">❌ તમારો ઉત્તર: <strong>' + userAnsText + '</strong></div>';
+                } else {
+                    html += '<div class="pdf-ans-box" style="background:#f0fdf4; color:#166534; border-left:4px solid #10b981;">✔️ તમારો ઉત્તર: <strong>' + userAnsText + '</strong></div>';
+                }
+                html += '<div class="pdf-ans-box">✅ સાચો ઉત્તર: <strong>' + correctAnsText + '</strong></div>';
+                if (q.exp) {
+                    html += '<div class="pdf-exp-box">💡 <strong>સમજૂતી:</strong> ' + q.exp + '</div>';
+                }
+            }
+
+            html += '</div>';
+        });
+
+        if (type === "wrong" && wrongCount === 0) {
+            html = '<div style="text-align:center; padding:25px; color:#10b981; font-weight:800;">🎉 અભિનંદન! આ કસોટીમાં એક પણ પ્રશ્ન ખોટો પડ્યો નથી.</div>';
+        }
+
+        qContainer.innerHTML = html;
+    } 
+    // ૨. જો ગૂગલ ડ્રાઇવમાંથી આવેલો સીધો HTML ડેટા હોય
+    else {
+        var items = qContainer.querySelectorAll(".pdf-q-item, div[data-wrong]");
+        var visibleCount = 0;
+
+        items.forEach(function(item) {
+            var isW = item.getAttribute("data-wrong") === "true";
+
+            // માત્ર જવાબો અને સમજૂતી વાળા જ ચોક્કસ એલિમેન્ટ્સ શોધો (વિકલ્પોને નહીં)
+            var answerBoxes = item.querySelectorAll(
+                ".ans-correct-section, .ans-user-section, .ans-explanation-section, " +
+                ".pdf-ans-box, .pdf-wrong-user-ans, .pdf-exp-box, .wrong-tag, " +
+                "[class*='answer-box'], [class*='explanation']"
+            );
+
+            // લખાણ આધારે ઓળખ (જેથી વિકલ્પો ન કપાય)
+            if (answerBoxes.length === 0) {
+                var allElems = item.querySelectorAll("div, p");
+                var detected = [];
+                allElems.forEach(function(el) {
+                    var txt = (el.innerText || "").trim();
+                    var isAnsText = txt.startsWith("સાચો ઉત્તર") || txt.startsWith("સાચો જવાબ") ||
+                                   txt.startsWith("તમારો ઉત્તર") || txt.startsWith("તમારો જવાબ") ||
+                                   txt.startsWith("આપેલો જવાબ") || txt.startsWith("સમજૂતી") ||
+                                   txt.indexOf("✅ સાચો") !== -1 || txt.indexOf("❌ તમારો") !== -1;
+                    if (isAnsText) {
+                        detected.push(el);
+                    }
+                });
+                answerBoxes = detected;
+            }
+
+            // વિકલ્પોની યાદી શોધો (જેને હંમેશા દેખાતી રાખવાની છે)
+            var optionElements = item.querySelectorAll(".pdf-options-list, ul, ol, [class*='option'], [class*='choice'], .pdf-option-item");
+
+            if (type === "blank") {
+                item.style.setProperty("display", "block", "important");
+                item.style.border = "1.5px solid #cbd5e1";
+                item.style.backgroundColor = "#ffffff";
+
+                // ૧. માત્ર જવાબો અને સમજૂતી છુપાવો
+                answerBoxes.forEach(function(el) {
+                    el.style.setProperty("display", "none", "important");
+                });
+
+                // ૨. વિકલ્પો હંમેશા દર્શાવો
+                optionElements.forEach(function(opt) {
+                    opt.style.setProperty("display", "block", "important");
+                });
+
+                visibleCount++;
+
+            } else if (type === "wrong") {
+                if (isW) {
+                    item.style.setProperty("display", "block", "important");
+                    item.style.border = "2px solid #ef4444";
+                    item.style.backgroundColor = "#fff5f5";
+                    
+                    answerBoxes.forEach(function(el) {
+                        el.style.setProperty("display", "", "");
+                    });
+                    optionElements.forEach(function(opt) {
+                        opt.style.setProperty("display", "block", "important");
+                    });
+                    visibleCount++;
+                } else {
+                    item.style.setProperty("display", "none", "important");
+                }
+
+            } else { // 'all' (તમામ પ્રશ્નો)
+                item.style.setProperty("display", "block", "important");
+                item.style.border = isW ? "2px solid #ef4444" : "1.5px solid #cbd5e1";
+                item.style.backgroundColor = isW ? "#fff5f5" : "#ffffff";
+                
+                answerBoxes.forEach(function(el) {
+                    el.style.setProperty("display", "", "");
+                });
+                optionElements.forEach(function(opt) {
+                    opt.style.setProperty("display", "block", "important");
+                });
+                visibleCount++;
+            }
+        });
+
+        var noWrongMsg = document.getElementById("emptyWrongNotice");
+        if (type === "wrong" && visibleCount === 0) {
+            if (!noWrongMsg) {
+                var msg = document.createElement("div");
+                msg.id = "emptyWrongNotice";
+                msg.style = "text-align:center; padding:25px; color:#10b981; font-weight:800;";
+                msg.innerText = "🎉 અભિનંદન! આ કસોટીમાં એક પણ પ્રશ્ન ખોટો પડ્યો નથી.";
+                qContainer.appendChild(msg);
+            } else {
+                noWrongMsg.style.display = "block";
+            }
+        } else if (noWrongMsg) {
+            noWrongMsg.style.display = "none";
+        }
+    }
+
+    if (btnAll) btnAll.style.opacity = (type === "all") ? "1" : "0.5";
+    if (btnWrong) btnWrong.style.opacity = (type === "wrong") ? "1" : "0.5";
+    if (btnBlank) btnBlank.style.opacity = (type === "blank") ? "1" : "0.5";
+}
+
+// 🎯 HTML ને સાચા અને ખોટા પ્રશ્નો સાથે ચોક્કસ પારસ કરવું
+function parseAndRenderReviewHtml(rawHtml) {
+    var qContainer = document.getElementById("pdfDocQuestions");
+    qContainer.innerHTML = rawHtml;
+    
+    // મુખ્ય પ્રશ્ન બોક્સ શોધો
+    var boxes = qContainer.querySelectorAll("div[style*='border'], .review-item, .question-card, [class*='question'], .pdf-q-item");
+    
+    // નેસ્ટેડ બોક્સ અલગ કરી માત્ર મુખ્ય પ્રશ્ન કાર્ડ્સ પસંદ કરવા
+    var parentBoxes = [];
+    boxes.forEach(function(box) {
+        var isNested = false;
+        boxes.forEach(function(other) {
+            if (other !== box && other.contains(box)) {
+                isNested = true;
+            }
+        });
+        if (!isNested) parentBoxes.push(box);
+    });
+
+    if (parentBoxes.length > 0) {
+        parentBoxes.forEach(function(box) {
+            var text = box.innerHTML;
+            
+            // ખોટો પ્રશ્ન ઓળખવો
+            var isWrong = text.indexOf("❌") !== -1 || 
+                          text.indexOf("ખોટો") !== -1 || 
+                          text.indexOf("Wrong") !== -1 || 
+                          text.indexOf("is-wrong") !== -1 ||
+                          text.indexOf("#ef4444") !== -1 ||
+                          text.indexOf("#fee2e2") !== -1 ||
+                          text.indexOf("rgb(239, 68, 68)") !== -1;
+            
+            box.classList.add("pdf-q-item");
+            if (isWrong) {
+                box.classList.add("is-wrong-answer");
+                box.setAttribute("data-wrong", "true");
+                box.style.border = "2px solid #ef4444";
+                box.style.backgroundColor = "#fff5f5";
+            } else {
+                box.classList.add("is-correct-answer");
+                box.setAttribute("data-wrong", "false");
+                box.style.border = "1.5px solid #cbd5e1";
+                box.style.backgroundColor = "#ffffff";
+            }
+            box.style.display = "block";
+            box.style.marginBottom = "14px";
+            box.style.padding = "12px";
+            box.style.borderRadius = "8px";
+
+            // અંદરના તત્વો પર ક્લાસ લગાડવા (જેથી વિકલ્પો ન બગડે)
+            box.querySelectorAll("p, div, span").forEach(function(el) {
+                var inner = (el.innerText || "").trim();
+                if (inner.indexOf("સાચો ઉત્તર") !== -1 || inner.indexOf("સાચો જવાબ") !== -1 || inner.indexOf("✅") !== -1) {
+                    el.classList.add("ans-correct-section");
+                } else if (inner.indexOf("તમારો ઉત્તર") !== -1 || inner.indexOf("તમારો જવાબ") !== -1 || inner.indexOf("આપેલો જવાબ") !== -1 || inner.indexOf("❌") !== -1) {
+                    el.classList.add("ans-user-section");
+                } else if (inner.indexOf("સમજૂતી") !== -1 || inner.indexOf("વિગત:") !== -1 || inner.indexOf("💡") !== -1 || el.classList.contains("pdf-exp-box")) {
+                    el.classList.add("ans-explanation-section");
+                } else if (inner.match(/^\(?[A-Da-d][\.\)]/)) {
+                    el.classList.add("pdf-option-item");
+                }
+            });
+        });
+    }
+}
+
+function showFallbackMessage(container, item) {
+    container.innerHTML = '<div class="pdf-q-item" style="text-align:center; padding:25px; border: 1.5px dashed #cbd5e1;">' +
+        '<div class="pdf-q-title" style="color:#2563eb; font-size:16px;">🎯 મેળવેલ ગુણ: ' + (item.score || '-') + ' (' + formatPercentDisplay(item.percentage) + ')</div>' +
+        '<p style="color:var(--text-muted); font-size:12.5px; margin-top:8px;">આ જૂની કસોટી માટે પ્રશ્નપત્ર ફાઈલ મળી નથી.</p>' +
+        '</div>';
+}
+
+function closeModal() { 
+    document.getElementById("reviewModal").style.display = "none"; 
+}
+
+window.addEventListener('click', function(event) {
+    if (event.target === document.getElementById("reviewModal")) closeModal();
+});
+
+window.addEventListener('keydown', function(event) {
+    if (event.key === "Escape" || event.key === "Esc") closeModal();
+});
+
+function exportPDF(mode) {
+    var element = document.getElementById("pdfPrintArea");
+    filterModalQuestions(mode);
+    
+    var scrollBody = document.getElementById("modalScrollBody");
+    if (scrollBody) scrollBody.scrollTop = 0;
+    
+    var suffix = (mode === "wrong") ? "_માત્ર_ખોટા_પ્રશ્નો" : (mode === "blank" ? "_કોરું_પ્રશ્નપત્ર" : "_સંપૂર્ણ_ઉત્તરવહી");
+    var filename = currentBaseFilename + suffix + ".pdf";
+    
+    var opt = {
+        margin: [8, 8, 8, 8],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    
+    html2pdf().set(opt).from(element).save().then(function() {
+        filterModalQuestions('all');
+    });
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    if (localStorage.getItem("portal_theme") === "dark") switchTheme();
+    checkSession();
+});
+</script>
+</body>
+</html>

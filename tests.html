@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>કસોટી કેન્દ્ર - Nitesh Baria Web Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #06b6d4 100%);
+            --bg-color: #f8fafc;
+            --container-bg: #ffffff;
+            --card-bg: #ffffff;
+            --inner-box: #f1f5f9;
+            --text-color: #0f172a;
+            --text-muted: #64748b;
+            --heading-color: #1e3a8a;
+            --border-color: #cbd5e1;
+            --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+            --gradient-violet: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            --gradient-emerald: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            --gradient-rose: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+        }
+        body.dark-mode {
+            --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #38bdf8 100%);
+            --bg-color: #030712;
+            --container-bg: #0b1329;
+            --card-bg: #111c44;
+            --inner-box: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --heading-color: #93c5fd;
+            --border-color: #334155;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Noto Sans Gujarati', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 12px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .portal-wrapper {
+            width: 100%;
+            max-width: 1400px;
+            background: var(--container-bg);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border-color);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        @media (max-width: 768px) {
+            body { padding: 4px; }
+            .portal-wrapper { padding: 10px; border-radius: 12px; gap: 12px; }
+        }
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .portal-brand { display: flex; align-items: center; gap: 10px; }
+        .portal-logo-icon {
+            width: 42px; height: 42px;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 18px;
+            flex-shrink: 0;
+        }
+        .brand-text h1 {
+            font-size: 19px; font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .brand-text p { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+        .nav-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .badge-role {
+            padding: 4px 10px; border-radius: 30px; font-size: 11px; font-weight: 700;
+            background: rgba(37, 99, 235, 0.1); color: #2563eb; border: 1.5px solid #60a5fa;
+        }
+        body.dark-mode .badge-role { background: #1e3a8a; color: #93c5fd; border-color: #3b82f6; }
+        .theme-toggle-btn {
+            background: var(--inner-box); color: var(--text-color);
+            border: 1.5px solid var(--border-color); padding: 5px 12px;
+            font-size: 11.5px; font-weight: 700; border-radius: 20px; cursor: pointer;
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        /* પોર્ટલ નેવિગેશન બાર */
+        .portal-nav-bar {
+            display: flex; gap: 8px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1.5px dashed var(--border-color);
+        }
+        .nav-link-btn {
+            padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
+            color: var(--text-muted); background: var(--inner-box); border: 1.5px solid var(--border-color);
+            text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+        }
+        .nav-link-btn:hover { color: #2563eb; border-color: #2563eb; }
+        .nav-link-btn.active {
+            background: var(--primary-gradient); color: #ffffff; border-color: transparent;
+        }
+
+        .repo-hub-card {
+            background: var(--card-bg); border: 2px solid var(--border-color);
+            border-radius: 14px; padding: 16px;
+        }
+        .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 10px; }
+        .repo-box {
+            background: var(--inner-box); border-radius: 10px; padding: 12px;
+            border: 2px solid var(--border-color); cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .repo-box:hover, .repo-box.active-repo { border-color: #2563eb; transform: translateY(-2px); }
+        .repo-name-tag { font-size: 14.5px; font-weight: 900; color: var(--heading-color); font-family: monospace; word-break: break-word; }
+        #repoFilesContainer {
+            margin-top: 14px; background: var(--inner-box); border: 2px solid #2563eb;
+            border-radius: 12px; padding: 14px; display: none;
+        }
+        .files-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .files-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+        .file-card {
+            background: var(--card-bg); border-radius: 10px; padding: 12px;
+            border: 2px solid var(--border-color); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+        }
+        .file-exact-name { font-size: 13px; font-weight: 800; color: var(--heading-color); font-family: monospace; }
+        .test-subject-title { font-size: 12.5px; font-weight: 700; color: var(--text-color); margin-bottom: 4px; line-height: 1.4; }
+        .test-score-banner {
+            background: rgba(16, 185, 129, 0.12); border: 1px solid #10b981;
+            padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #065f46;
+            display: flex; justify-content: space-between;
+        }
+        .file-action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .btn-take-test {
+            background: var(--primary-gradient); color: white; text-decoration: none;
+            text-align: center; padding: 7px; font-size: 11.5px; font-weight: 700;
+            border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .btn-view-paper {
+            background: #0284c7; color: white; border: none; cursor: pointer;
+            padding: 7px; font-size: 11.5px; font-weight: 700;
+            border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 4px;
+        }
+        .btn-locked-paper {
+            background: #94a3b8; color: #f1f5f9; border: none; cursor: not-allowed;
+            padding: 7px; font-size: 11px; font-weight: 700; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; gap: 4px; opacity: 0.75;
+        }
+
+        .btn-action-sm {
+            padding: 5px 8px; font-size: 11px; font-weight: 600; border-radius: 6px;
+            border: none; cursor: pointer; color: white; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+        }
+
+        /* મોડલ સ્ટાઈલ્સ */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.78); display: none; justify-content: center; align-items: center; z-index: 2000; padding: 8px;
+            backdrop-filter: blur(3px);
+        }
+        .modal-box {
+            background: var(--card-bg); border-radius: 14px; width: 100%; max-width: 980px; 
+            height: 92vh; max-height: 92vh;
+            display: flex; flex-direction: column; overflow: hidden; border: 2px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .modal-header { 
+            padding: 10px 16px; border-bottom: 2px solid var(--border-color); 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: sticky; top: 0; background: var(--card-bg); z-index: 20;
+        }
+        .modal-close-icon-btn {
+            background: #ef4444; color: white; border: none; font-size: 13.5px; font-weight: 800;
+            padding: 5px 12px; border-radius: 8px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+        }
+        .modal-body { padding: 14px; overflow-y: auto; flex: 1; }
+        .modal-footer { 
+            padding: 10px 16px; border-top: 2px solid var(--border-color); 
+            display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; 
+            position: sticky; bottom: 0; background: var(--card-bg); z-index: 20;
+        }
+        
+        #pdfPrintArea {
+            background: #ffffff !important;
+            color: #0f172a !important;
+            padding: 14px;
+            font-family: 'Noto Sans Gujarati', sans-serif;
+        }
+        .pdf-page-container {
+            border: 2px solid #1e3a8a; border-radius: 6px; padding: 14px; background: #ffffff;
+        }
+        .pdf-header-banner {
+            border-bottom: 2px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 10px; text-align: center;
+        }
+        .pdf-developer-badge { font-size: 10.5px; font-weight: 800; color: #2563eb; letter-spacing: 1px; text-transform: uppercase; }
+        .pdf-main-title { font-size: 17px; font-weight: 900; color: #1e3a8a; margin: 2px 0; }
+        .pdf-info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 12px;
+            border-radius: 6px; font-size: 12px; margin-bottom: 12px;
+        }
+        .pdf-q-item {
+            border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 10px 12px; margin-bottom: 12px; background: #ffffff;
+        }
+        .pdf-q-title { font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px; line-height: 1.4; }
+        .pdf-options-list { margin: 4px 0 6px 10px; font-size: 12.5px; color: #475569; line-height: 1.5; }
+        .pdf-ans-box {
+            background: #ecfdf5; border-left: 4px solid #10b981; padding: 6px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 800; color: #065f46; margin: 4px 0;
+        }
+        .pdf-exp-box {
+            background: #eff6ff; border-left: 4px solid #3b82f6; padding: 6px 10px; border-radius: 4px; font-size: 12px; color: #1e40af; font-weight: 600; margin-top: 6px;
+        }
+        .portal-footer { text-align: center; padding: 12px 0 4px 0; font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="portal-wrapper">
+    <header class="top-navbar">
+        <div class="portal-brand">
+            <div class="portal-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div class="brand-text">
+                <h1>કસોટી રિપોઝિટરી કેન્દ્ર</h1>
+                <p>Nitesh Baria - Web Developer</p>
+            </div>
+        </div>
+        <div class="nav-controls">
+            <button id="themeToggleBtn" class="theme-toggle-btn" onclick="switchTheme()">
+                <i class="fa-solid fa-moon" id="themeIcon"></i> <span id="themeText">ડાર્ક મોડ</span>
+            </button>
+            <span id="roleBadge" class="badge-role"><i class="fa-solid fa-user-graduate"></i> લોડ થઈ રહ્યું છે...</span>
+        </div>
+    </header>
+
+    <!-- નેવિગેશન બાર -->
+    <nav class="portal-nav-bar">
+        <a href="index.html" class="nav-link-btn"><i class="fa-solid fa-chart-line"></i> ડેશબોર્ડ</a>
+        <a href="tests.html" class="nav-link-btn active"><i class="fa-solid fa-folder-tree"></i> કસોટી કેન્દ્ર</a>
+        <a href="library.html" class="nav-link-btn"><i class="fa-solid fa-book-bookmark"></i> પુસ્તકાલય</a>
+        <a href="history.html" class="nav-link-btn"><i class="fa-solid fa-table-list"></i> પરિણામ પત્રક</a>
+    </nav>
+
+    <!-- કસોટી રિપોઝિટરી સેક્શન -->
+    <section class="repo-hub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <div>
+                <h3 style="font-size:16px; font-weight:800; color:var(--heading-color);">
+                    <i class="fa-solid fa-folder-tree" style="color:#2563eb;"></i> તમામ કસોટી રિપોઝિટરીઝ
+                </h3>
+            </div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-muted);">
+                બાકી કસોટીઓ: <span id="statPendingTests" style="color:#ef4444; font-size:14px; font-weight:900;">0</span>
+            </div>
+        </div>
+        <div class="repo-grid" id="repoCardsGrid">
+            <div style="grid-column: 1/-1; text-align:center; padding:25px; color:var(--text-muted); font-weight:700;">
+                <i class="fa-solid fa-spinner fa-spin"></i> ગૂગલ શીટમાંથી કસોટી રિપોઝિટરી લોડ થઈ રહી છે...
+            </div>
+        </div>
+        <div id="repoFilesContainer">
+            <div class="files-header">
+                <div>
+                    <h4 id="activeRepoTitle" style="font-size: 16px; color: var(--heading-color); font-weight: 800; font-family: monospace;"></h4>
+                    <span id="activeRepoSubtitle" style="font-size: 11.5px; color: var(--text-muted);"></span>
+                </div>
+                <button onclick="closeRepoFiles()" class="btn-action-sm" style="background:#64748b;">✕ બંધ કરો</button>
+            </div>
+            <div class="files-grid" id="filesListGrid"></div>
+        </div>
+    </section>
+
+    <footer class="portal-footer">
+        Design & Development: <strong>Nitesh Baria Web Developer</strong> | All Rights Reserved
+    </footer>
+</div>
+
+<!-- પ્રશ્નપત્ર મોડલ -->
+<div id="reviewModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 id="modalHeading" style="font-size: 15px; font-weight: 800; color: var(--heading-color);">વિગતવાર પ્રશ્નપત્ર & ઉત્તરવહી</h3>
+            <button class="modal-close-icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i> બંધ કરો</button>
+        </div>
+        <div class="modal-body" id="modalScrollBody">
+            <div id="pdfPrintArea">
+                <div class="pdf-page-container">
+                    <div class="pdf-header-banner">
+                        <div class="pdf-developer-badge">Nitesh Baria Web Developer - Official Evaluation</div>
+                        <h2 class="pdf-main-title" id="pdfDocSubject">કસોટી પ્રશ્નપત્ર & ઉત્તરવહી</h2>
+                    </div>
+                    <div class="pdf-info-grid" id="pdfDocMeta"></div>
+                    <div id="pdfDocQuestions"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-action-sm" onclick="exportPDF()" style="background:var(--gradient-emerald); padding: 7px 14px;">
+                <i class="fa-solid fa-file-pdf"></i> 📥 પ્રશ્નપત્ર PDF ડાઉનલોડ
+            </button>
+            <button class="btn-action-sm" onclick="closeModal()" style="background:#64748b; padding: 7px 14px;">વિન્ડો બંધ કરો</button>
+        </div>
+    </div>
+</div>
+
+<script>
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw6v0xhk3OB8VEkheZnvi6K1U1FjmA9UzH5XhyYtIyy-8j6xwFczBdTUmMGTCD8O914fA/exec";
+
+var NETLIFY_REPOS = {
+    "final": "https://final2210.netlify.app"
+};
+
+var repoFilesCache = {};
+var sheetTestMeta = {};
+var userEmail = "";
+var allRawRecords = [];
+var isAdminUser = false;
+var currentOpenRepo = "";
+var currentBaseFilename = "Test_Paper";
+
+function checkSession() {
+    var savedEmail = localStorage.getItem("portal_user_email");
+    var savedRole = localStorage.getItem("portal_user_role");
+    var savedName = localStorage.getItem("portal_user_name");
+
+    if (!savedEmail) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    userEmail = savedEmail.toLowerCase().trim();
+    isAdminUser = (savedRole === "Admin");
+    document.getElementById("roleBadge").innerHTML = (isAdminUser ? "👑 " : "🎓 ") + (savedName || userEmail);
+
+    fetchRecordsAndInit();
+}
+
+function switchTheme() {
+    var isDark = document.body.classList.toggle("dark-mode");
+    document.getElementById("themeIcon").className = isDark ? "fa-solid fa-sun" : "fa-solid fa-moon";
+    document.getElementById("themeText").innerText = isDark ? "લાઈટ મોડ" : "ડાર્ક મોડ";
+}
+
+function convertGujaratiDigitsToEnglish(str) {
+    if (!str) return "";
+    var guj = ["૦", "૧", "૨", "૩", "૪", "૫", "૬", "૭", "૮", "૯"];
+    var res = String(str);
+    for (var i = 0; i < 10; i++) res = res.split(guj[i]).join(i.toString());
+    return res;
+}
+
+function parsePercentValue(val) {
+    if (!val && val !== 0) return 0;
+    var s = String(val).replace('%', '').trim();
+    var num = parseFloat(s);
+    if (isNaN(num)) return 0;
+    if (num > 0 && num <= 1 && String(val).indexOf('%') === -1) num = num * 100;
+    return Math.round(num * 100) / 100;
+}
+
+function formatPercentDisplay(val) {
+    if (!val && val !== 0) return "-";
+    return parsePercentValue(val) + "%";
+}
+
+function fetchRecordsAndInit() {
+    // ✅ સીધું Google Sheet ની TestsList અને વિદ્યાર્થીનો હિસ્ટ્રી ડેટા એકસાથે લાવશે (Zero GitHub API Limit)
+    Promise.all([
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "getAllAvailableTests" })
+        }).then(function(res) { return res.json(); }),
+
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "getStudentHistory", email: userEmail })
+        }).then(function(res) { return res.json(); })
+    ])
+    .then(function(results) {
+        var masterTests = (results[0] && results[0].tests) ? results[0].tests : [];
+        var historyList = (results[1] && results[1].history) ? results[1].history : [];
+
+        // વિદ્યાર્થીના જ રેકોર્ડ્સ ફિલ્ટર કરો (Admin માટે પણ પોતાનો સ્કોર ચેક કરવા)
+        allRawRecords = historyList.filter(function(r) {
+            return (r.email || "").toLowerCase().trim() === userEmail;
+        });
+
+        repoFilesCache = {};
+        sheetTestMeta = {};
+
+        masterTests.forEach(function(t) {
+            var r = (t.repoName || "").toLowerCase().trim();
+            var f = (t.testFileName || "").trim();
+            if (r && f && f.toLowerCase() !== "index.html") {
+                if (!repoFilesCache[r]) repoFilesCache[r] = [];
+                if (repoFilesCache[r].indexOf(f) === -1) {
+                    repoFilesCache[r].push(f);
+                }
+                var key = r + "/" + f.toLowerCase();
+                sheetTestMeta[key] = {
+                    subject: t.subject || "",
+                    uploadDate: t.testUploadDate || ""
+                };
+            }
+        });
+
+        renderRepoGrid();
+    })
+    .catch(function(err) {
+        console.error("Fetch failed", err);
+        document.getElementById("repoCardsGrid").innerHTML = 
+            '<div style="grid-column:1/-1; text-align:center; padding:20px; color:#ef4444;">ડેટા લોડ કરવામાં ક્ષતિ આવી. પેજ રિફ્રેશ કરો.</div>';
+    });
+}
+
+function isFileAttemptedByRecord(fileName, repoName, recordsList) {
+    var cleanFileName = fileName.split('/').pop().toLowerCase().trim();
+    var cleanRepo = repoName.toLowerCase().trim();
+    var cleanBase = cleanFileName.replace(/\.html$/i, '').trim();
+
+    return recordsList.find(function(r) {
+        if (r.testStatus && r.testStatus.toLowerCase().trim() === "pending") return false;
+        if (!r.score || r.score.trim() === "" || r.score.trim() === "-") return false;
+
+        if (r.testFileName && r.testFileName.trim() !== "") {
+            var rRepo = String(r.repoName || "").toLowerCase().trim();
+            var rFile = String(r.testFileName).toLowerCase().trim();
+            var rBase = rFile.replace(/\.html$/i, '').trim();
+            if (rFile === cleanFileName || rBase === cleanBase) {
+                return rRepo ? (rRepo === cleanRepo) : true;
+            }
+            return false;
+        }
+
+        var subRaw = (r.subject || "").toLowerCase().trim();
+        var sub = convertGujaratiDigitsToEnglish(subRaw);
+        var subNoSpace = sub.replace(/[\s\-_()]+/g, '');
+        var cleanNoSpace = cleanBase.replace(/[\s\-_()]+/g, '');
+
+        if (cleanBase.length >= 3 && (sub.indexOf(cleanBase) !== -1 || subNoSpace.indexOf(cleanNoSpace) !== -1)) return true;
+
+        var isPartOr100File = cleanBase.indexOf("100") !== -1 || cleanBase.indexOf("part") !== -1;
+        var isPartOr100Sub = sub.indexOf("100") !== -1 || sub.indexOf("part") !== -1;
+        if (isPartOr100File !== isPartOr100Sub) return false;
+
+        var isNewFile = cleanBase.indexOf("new") !== -1;
+        var isNewSub = sub.indexOf("new") !== -1 || sub.indexOf("નવું") !== -1;
+        if (isNewFile !== isNewSub) return false;
+
+        if (cleanRepo === "fy") {
+            if (cleanBase === "1b") return (sub.indexOf("1 (બ)") !== -1 || sub.indexOf("1(બ)") !== -1 || sub.indexOf("અધ્યેતા") !== -1) && !isNewSub;
+            if (cleanBase === "1bnew") return (sub.indexOf("1 (બ)") !== -1 || sub.indexOf("1(બ)") !== -1) && isNewSub;
+            if (cleanBase === "5bevs") return (sub.indexOf("5 (બ)") !== -1 || sub.indexOf("5(બ)") !== -1 || sub.indexOf("પર્યાવરણ") !== -1 || sub.indexOf("evs") !== -1) && !isPartOr100Sub;
+            if (cleanBase === "5bevspart1q100") return (sub.indexOf("5 (બ)") !== -1 || sub.indexOf("5(બ)") !== -1 || sub.indexOf("પર્યાવરણ") !== -1 || sub.indexOf("evs") !== -1) && isPartOr100Sub;
+            if (cleanBase === "1a") return (sub.indexOf("1 (અ)") !== -1 || sub.indexOf("1(અ)") !== -1 || sub.indexOf("વિકાસ") !== -1) && !isPartOr100Sub;
+            if (cleanBase === "1anew100question") return (sub.indexOf("1 (અ)") !== -1 || sub.indexOf("1(અ)") !== -1 || sub.indexOf("વિકાસ") !== -1) && isPartOr100Sub;
+        }
+
+        if (cleanRepo === "sy") {
+            if (cleanBase === "1a") return (sub.indexOf("1 (અ)") !== -1 || sub.indexOf("1(અ)") !== -1 || sub.indexOf("બોધ") !== -1) && !isPartOr100Sub;
+            if (cleanBase === "1b") return (sub.indexOf("1 (બ)") !== -1 || sub.indexOf("1(બ)") !== -1);
+            if (cleanBase === "2a") return (sub.indexOf("2 (અ)") !== -1 || sub.indexOf("2(અ)") !== -1);
+            if (cleanBase === "2b") return (sub.indexOf("2 (બ)") !== -1 || sub.indexOf("2(બ)") !== -1);
+        }
+
+        return false;
+    });
+}
+
+function renderRepoGrid() {
+    var grid = document.getElementById("repoCardsGrid");
+    grid.innerHTML = "";
+    var totalPendingAll = 0;
+
+    var repoNames = Object.keys(repoFilesCache);
+    if (repoNames.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:20px; color:var(--text-muted);">TestsList શીટમાં કોઈ કસોટી મળી નથી.</div>';
+        return;
+    }
+
+    repoNames.forEach(function(repoName) {
+        var files = repoFilesCache[repoName] || [];
+        if (files.length === 0) return;
+
+        var repoPending = 0;
+        files.forEach(function(fileName) {
+            var attempt = isFileAttemptedByRecord(fileName, repoName, allRawRecords);
+            if (!attempt) repoPending++;
+        });
+        totalPendingAll += repoPending;
+
+        var card = document.createElement("div");
+        card.className = "repo-box " + (currentOpenRepo === repoName ? 'active-repo' : '');
+        card.onclick = function() { openRepoFiles(repoName); };
+        card.innerHTML = '<div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px; margin-bottom:8px;">' +
+            '<span class="repo-name-tag"><i class="fa-regular fa-folder" style="color:#2563eb;"></i> ' + repoName + '</span>' +
+            '<span style="font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:12px; white-space:nowrap; flex-shrink:0; background:' + (repoPending > 0 ? 'rgba(239, 68, 68, 0.15)' : 'rgba(16, 185, 129, 0.15)') + '; color:' + (repoPending > 0 ? '#ef4444' : '#10b981') + ';">' +
+            (repoPending > 0 ? '⏳ ' + repoPending + ' બાકી' : '✅ પૂર્ણ') +
+            '</span>' +
+            '</div>' +
+            '<div style="font-size:12px; color:var(--text-muted); font-weight:700;">કુલ ટેસ્ટ: ' + files.length + '</div>' +
+            '</div>' +
+            '<div style="margin-top:8px; font-size:11.5px; color:#2563eb; font-weight:700;">ટેસ્ટ ખોલો <i class="fa-solid fa-chevron-right"></i></div>';
+        grid.appendChild(card);
+    });
+    document.getElementById("statPendingTests").innerText = totalPendingAll;
+}
+
+function openRepoFiles(repoName) {
+    currentOpenRepo = repoName;
+    renderRepoGrid();
+    var container = document.getElementById("repoFilesContainer");
+    var listGrid = document.getElementById("filesListGrid");
+    container.style.display = "block";
+    document.getElementById("activeRepoTitle").innerHTML = '<i class="fa-regular fa-folder-open"></i> ' + repoName;
+    document.getElementById("activeRepoSubtitle").innerText = "કસોટી ફાઈલો:";
+    
+    var fileList = repoFilesCache[repoName] || [];
+
+    listGrid.innerHTML = "";
+    var currentStudentName = localStorage.getItem("portal_user_name") || "";
+    var userQuery = "?email=" + encodeURIComponent(userEmail) + "&name=" + encodeURIComponent(currentStudentName);
+    
+    fileList.forEach(function(fileName) {
+        var attemptRecord = isFileAttemptedByRecord(fileName, repoName, allRawRecords);
+        var isAttempted = !!attemptRecord;
+        
+        var metaKey = repoName.toLowerCase() + "/" + fileName.toLowerCase();
+        var subTitle = (sheetTestMeta[metaKey] && sheetTestMeta[metaKey].subject) ? sheetTestMeta[metaKey].subject : fileName;
+
+        var baseUrl = NETLIFY_REPOS[repoName]
+            ? NETLIFY_REPOS[repoName]
+            : ("https://nitsbaria.github.io/" + repoName);
+        var testUrl = baseUrl + "/" + fileName + userQuery;
+
+        var fileCard = document.createElement("div");
+        fileCard.className = "file-card";
+        fileCard.style.borderLeft = "4.5px solid " + (isAttempted ? '#10b981' : '#f43f5e');
+        
+        var scoreHtml = isAttempted ? 
+            '<div class="test-score-banner">' +
+            '<span>🎯 ગુણ: <strong>' + (attemptRecord.score || '-') + '</strong></span>' +
+            '<span>ટકા: <strong>' + formatPercentDisplay(attemptRecord.percentage) + '</strong></span>' +
+            '</div>' : '';
+
+        var paperButtonHtml = (isAttempted || isAdminUser) ? 
+            '<button class="btn-view-paper" onclick="loadDirectQuestionPaper(\'' + repoName + '\', \'' + fileName + '\')">' +
+            '<i class="fa-solid fa-file-pdf"></i> પ્રશ્નપત્ર & PDF' +
+            '</button>' : 
+            '<button class="btn-locked-paper" title="પહેલાં કસોટી આપો, પછી જ પ્રશ્નપત્ર ખુલશે!">' +
+            '<i class="fa-solid fa-lock"></i> પ્રશ્નપત્ર લૉક છે' +
+            '</button>';
+
+        fileCard.innerHTML = '<div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">' +
+            '<span class="file-exact-name"><i class="fa-regular fa-file-lines"></i> ' + fileName + '</span>' +
+            '<span style="color:' + (isAttempted ? '#10b981' : '#ef4444') + '; background:' + (isAttempted ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)') + '; padding:3px 8px; border-radius:10px; font-size:11px; font-weight:800;">' +
+            (isAttempted ? '✅ પૂર્ણ' : '⏳ બાકી') +
+            '</span>' +
+            '</div>' +
+            '<div class="test-subject-title">' + subTitle + '</div>' +
+            scoreHtml +
+            '</div>' +
+            '<div class="file-action-buttons">' +
+            '<a href="' + testUrl + '" target="_blank" class="btn-take-test">' +
+            '<i class="fa-solid ' + (isAttempted ? 'fa-rotate-right' : 'fa-play') + '"></i> ' + (isAttempted ? 'ફરી આપો' : 'કસોટી આપો') +
+            '</a>' +
+            paperButtonHtml +
+            '</div>';
+        listGrid.appendChild(fileCard);
+    });
+    container.scrollIntoView({ behavior: "smooth" });
+}
+
+function closeRepoFiles() {
+    currentOpenRepo = "";
+    document.getElementById("repoFilesContainer").style.display = "none";
+    renderRepoGrid();
+}
+
+function loadDirectQuestionPaper(repoName, fileName) {
+    var baseUrl = NETLIFY_REPOS[repoName]
+        ? NETLIFY_REPOS[repoName]
+        : ("https://nitsbaria.github.io/" + repoName);
+    var testUrl = baseUrl + "/" + fileName;
+    document.getElementById("modalHeading").innerText = repoName + "/" + fileName + " - પ્રશ્નપત્ર";
+    document.getElementById("pdfDocSubject").innerText = repoName + "/" + fileName + " - કસોટી પ્રશ્નપત્ર";
+    
+    var sheetRecord = isFileAttemptedByRecord(fileName, repoName, allRawRecords);
+    
+    var metaHtml = '<div><strong>રિપોઝિટરી:</strong> ' + repoName + '</div>' +
+        '<div><strong>ફાઈલ:</strong> ' + fileName + '</div>';
+    if (sheetRecord) {
+        metaHtml += '<div style="grid-column: 1/-1; background:#ecfdf5; padding:6px 10px; border-radius:6px; color:#065f46; font-weight:800;">' +
+            '🎯 મેળવેલ ગુણ: ' + (sheetRecord.score || '-') + ' (' + formatPercentDisplay(sheetRecord.percentage) + ') | વિદ્યાર્થી: ' + (sheetRecord.name || '-') +
+            '</div>';
+    }
+    document.getElementById("pdfDocMeta").innerHTML = metaHtml;
+    var qContainer = document.getElementById("pdfDocQuestions");
+    qContainer.innerHTML = '<div style="text-align:center; padding:35px; color:#2563eb;">' +
+        '<i class="fa-solid fa-spinner fa-spin fa-2x"></i><br><br>' +
+        '<strong>પ્રશ્નપત્ર લોડ થઈ રહ્યું છે...</strong>' +
+        '</div>';
+    
+    document.getElementById("reviewModal").style.display = "flex";
+    currentBaseFilename = repoName + "_" + fileName.replace('.html','');
+
+    fetch(testUrl)
+        .then(function(res) {
+            if (!res.ok) throw new Error("File fetch failed");
+            return res.text();
+        })
+        .then(function(htmlText) {
+            var found = extractQuestionsArrayFromText(htmlText);
+            if (found && found.length > 0) {
+                renderQuestionsToModal(found);
+            } else {
+                qContainer.innerHTML = '<div style="text-align:center; padding:20px; color:#ef4444;">પ્રશ્નો મળી શક્યા નહીં.</div>';
+            }
+        })
+        .catch(function() {
+            qContainer.innerHTML = '<div style="text-align:center; padding:20px; color:#ef4444;">પ્રશ્નપત્ર લોડ કરવામાં ક્ષતિ આવી.</div>';
+        });
+}
+
+function renderQuestionsToModal(questions) {
+    var qContainer = document.getElementById("pdfDocQuestions");
+    var questionsHtml = "";
+    
+    questions.forEach(function(q, idx) {
+        var qText = q.question || q.q || ("પ્રશ્ન " + (idx + 1));
+        var opts = q.options || q.opts || q.choices || [];
+        var ans = q.answer !== undefined ? q.answer : q.ans;
+        
+        var correctOptText = ans;
+        if (opts.length > 0) {
+            if (typeof ans === 'number' && opts[ans] !== undefined) {
+                correctOptText = "(" + String.fromCharCode(65 + ans) + ") " + opts[ans];
+            } else if (typeof ans === 'string' && /^[0-3]$/.test(ans)) {
+                correctOptText = "(" + String.fromCharCode(65 + parseInt(ans, 10)) + ") " + opts[parseInt(ans, 10)];
+            }
+        }
+        
+        var explanation = q.explanation || q.exp || q.detail || q.reason || "";
+        
+        questionsHtml += '<div class="pdf-q-item">' +
+            '<div class="pdf-q-title">પ્રશ્ન ' + (idx + 1) + ': ' + qText + '</div>' +
+            (opts.length > 0 ? '<div class="pdf-options-list">' + opts.map(function(opt, oIdx) {
+                return '<div><strong>(' + String.fromCharCode(65 + oIdx) + ')</strong> ' + opt + '</div>';
+            }).join('') + '</div>' : '') +
+            '<div class="pdf-ans-box">✅ સાચો જવાબ: <strong>' + correctOptText + '</strong></div>' +
+            (explanation ? '<div class="pdf-exp-box">💡 <strong>વિગતવાર સમજૂતી:</strong> ' + explanation + '</div>' : '') +
+            '</div>';
+    });
+    qContainer.innerHTML = questionsHtml;
+}
+
+function extractQuestionsArrayFromText(text) {
+    var varNames = ["questions", "quizData", "myQuestions", "quizQuestions", "testData"];
+    for (var k = 0; k < varNames.length; k++) {
+        var vName = varNames[k];
+        var idx = text.indexOf(vName);
+        while (idx !== -1) {
+            var start = text.indexOf('[', idx);
+            if (start !== -1 && start - idx < 60) {
+                var bracketCount = 0;
+                var inString = false;
+                var quoteChar = '';
+                for (var i = start; i < text.length; i++) {
+                    var c = text[i];
+                    if (inString) {
+                        if (c === '\\') i++;
+                        else if (c === quoteChar) inString = false;
+                    } else {
+                        if (c === "'" || c === '"' || c === '`') { inString = true; quoteChar = c; }
+                        else if (c === '[') bracketCount++;
+                        else if (c === ']') {
+                            bracketCount--;
+                            if (bracketCount === 0) {
+                                var arrayStr = text.substring(start, i + 1);
+                                try {
+                                    var parsed = new Function("return " + arrayStr)();
+                                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                                } catch (e) {}
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            idx = text.indexOf(vName, idx + vName.length);
+        }
+    }
+    return null;
+}
+
+function closeModal() { 
+    document.getElementById("reviewModal").style.display = "none"; 
+}
+
+window.addEventListener('click', function(event) {
+    if (event.target === document.getElementById("reviewModal")) closeModal();
+});
+
+window.addEventListener('keydown', function(event) {
+    if (event.key === "Escape" || event.key === "Esc") closeModal();
+});
+
+function exportPDF() {
+    var element = document.getElementById("pdfPrintArea");
+    var filename = currentBaseFilename + "_પ્રશ્નપત્ર.pdf";
+    var opt = {
+        margin: [8, 8, 8, 8],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, letterRendering: true, scrollY: 0 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    html2pdf().set(opt).from(element).save();
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    checkSession();
+});
+</script>
+</body>
+</html>
